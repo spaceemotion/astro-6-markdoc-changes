@@ -4,8 +4,8 @@ export default defineMarkdocConfig({
   tags: {
     ['side-note']: {
       render: component('./src/components/Aside.astro'),
-      transform(node) {
-        return new Markdoc.Tag(this.render, {
+      transform(node, config) {
+        return new Markdoc.Tag(config.nodes?.['side-note']?.render, {
           title: node.attributes.title ?? '',
         });
       },
